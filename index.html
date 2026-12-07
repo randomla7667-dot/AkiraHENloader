@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldHEN Host</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 35px 15px;
+  background: #101b32;
+  border-bottom: 2px solid #168cff;
+}
+h1 { color: #32a5ff; margin: 0; }
+main { padding: 25px 18px; }
+.panel {
+  max-width: 430px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #14223b;
+  border-radius: 14px;
+}
+.status { color: #43df9b; }
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #168cff;
+  color: white;
+  font-size: 16px;
+}
+footer { color: #8190a8; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>GoldHEN Host</h1>
+  <p>Custom PS4 Host</p>
+</header>
+<main>
+  <div class="panel">
+    <h2>Console Information</h2>
+    <p>Target firmware: 13.04</p>
+    <p class="status">● Host interface online</p>
+  </div>
+  <div class="panel">
+    <h2>GoldHEN</h2>
+    <p>GoldHEN resources and compatibility information.</p>
+    <button onclick="checkStatus()">Check Host Status</button>
+    <p id="result"></p>
+  </div>
+</main>
+<footer>Custom GoldHEN Host</footer>
+<script>
+async function checkStatus() {
+  const result = document.getElementById("result");
+  try {
+    const response = await fetch("/api/status");
+    const data = await response.json();
+    result.textContent = data.status + " — Firmware " + data.firmware;
+  } catch {
+    result.textContent = "Server unavailable";
+  }
+}
+</script>
+</body>
+</html>
+
