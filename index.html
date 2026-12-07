@@ -64,12 +64,21 @@ footer { color: #8190a8; padding: 20px; }
 <script>
 async function checkStatus() {
   const result = document.getElementById("result");
+  result.textContent = "Checking payload...";
+
   try {
-    const response = await fetch("/goldhen.bin");
-    const data = await response.json();
-    result.textContent = data.status + " — Firmware " + data.firmware;
-  } catch {
-    result.textContent = "Server unavailable";
+    const response = await fetch("goldhen.bin", {
+      method: "HEAD",
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("File unavailable");
+    }
+
+    result.textContent = "Payload file accessible!";
+  } catch (error) {
+    result.textContent = "Payload unavailable";
   }
 }
 </script>
